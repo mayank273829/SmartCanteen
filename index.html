@@ -1,0 +1,1647 @@
+clean_html = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Canteen — Queue & Crowd Management System | GNIOT</title>
+  <style>
+    :root {
+      --navy: #132238;
+      --navy-2: #1e3557;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header.topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(19, 34, 56, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.4);
+    }
+
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand p { font-size: 12px; color: #cbd5e1; }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #f8fafc;
+    }
+
+    .user-pill strong { color: #fdba74; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    .ready-banner { max-width: 1240px; margin: 14px auto 0; padding: 0 18px; display: none; }
+    .ready-banner.show { display: block; }
+
+    .ready-banner-box {
+      background: linear-gradient(90deg, #15803d, #16a34a);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.28);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 6px 20px rgba(22, 163, 74, 0.28); }
+      50% { box-shadow: 0 6px 26px rgba(22, 163, 74, 0.5); }
+    }
+
+    nav.tabs {
+      max-width: 1240px;
+      margin: 16px auto 0;
+      padding: 0 18px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(19, 34, 56, 0.16);
+    }
+
+    main.container { max-width: 1240px; margin: 16px auto 48px; padding: 0 18px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .card-subtitle { font-size: 12.5px; color: var(--muted); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-orange { background: var(--accent-soft); color: var(--accent); }
+
+    .deals-banner {
+      background: linear-gradient(120deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .deals-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .countdown-chip {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .deal-card {
+      background: #fff;
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deal-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.4px; }
+    .deal-name { font-size: 14px; font-weight: 700; color: var(--text); }
+    .deal-desc { font-size: 12px; color: var(--muted); }
+    .deal-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+    .price-now { font-size: 15px; font-weight: 800; color: var(--green); }
+    .price-old { font-size: 12px; text-decoration: line-through; color: var(--muted); margin-left: 5px; }
+
+    .cat-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .cat-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+    .menu-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      background: #fcfcfd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .menu-item:hover { border-color: #cbd5e1; }
+    .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .menu-name { font-size: 14px; font-weight: 700; }
+    .menu-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .item-price { font-size: 15px; font-weight: 800; color: var(--navy); }
+
+    .cart-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; max-height: 240px; overflow-y: auto; }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+
+    .option-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .option-box label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
+
+    select.input, input.input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px dashed #cbd5e1;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .token-card {
+      background: linear-gradient(155deg, #0f172a 0%, #1e3557 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .token-number { font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #fdba74; margin: 4px 0; }
+
+    .token-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .token-stat-val { font-size: 16px; font-weight: 800; }
+    .token-stat-lbl { font-size: 11px; color: #cbd5e1; }
+    .stepper { display: flex; justify-content: space-between; gap: 4px; margin-top: 10px; }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      font-size: 10.5px;
+      padding: 6px 4px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .step.done { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+    .step.current { background: var(--accent); color: #fff; }
+
+    .scanner-box {
+      background: #0b1320;
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-frame {
+      width: 230px;
+      height: 230px;
+      margin: 14px auto;
+      border: 3px solid #fb923c;
+      border-radius: 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #fb923c, transparent);
+      animation: scanSweep 2.2s linear infinite;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 12px; }
+      50% { top: 208px; }
+      100% { top: 12px; }
+    }
+
+    video#qr-video { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; display: none; }
+
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+
+    .order-queue-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .order-item-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .heatmap-table { width: 100%; border-collapse: separate; border-spacing: 6px; font-size: 12.5px; }
+    .heatmap-table th { color: var(--muted); font-weight: 700; padding: 6px; text-align: center; }
+    .heat-cell { padding: 10px 8px; border-radius: 9px; text-align: center; font-weight: 700; }
+    .heat-low { background: #dcfce7; color: #15803d; }
+    .heat-med { background: #fef3c7; color: #b45309; }
+    .heat-high { background: #fee2e2; color: #b91c1c; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+
+    .auth-switch { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 9px; margin-bottom: 14px; }
+
+    .auth-switch button {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .auth-switch button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.22s ease;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .survey-bar-row { margin-bottom: 10px; }
+    .survey-bar-label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SC</div>
+        <div>
+          <h1>Smart Canteen — Scan & Wait</h1>
+          <p>Queue & Crowd Management System • GNIOT (AID151)</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-pill" id="header-user-pill">
+          <span>Student:</span>
+          <strong id="header-user-name">Mayank-30</strong>
+          <span id="header-user-id">(ID: 2600856)</span>
+        </div>
+        <button class="btn btn-ghost-light btn-sm" id="open-auth-btn" type="button">Sign In / Switch</button>
+        <button class="btn btn-primary btn-sm" id="quick-scan-nav-btn" type="button">Scan QR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ready-banner" id="ready-alert-banner">
+    <div class="ready-banner-box">
+      <div>
+        <strong>ORDER READY FOR PICKUP!</strong>
+        <span id="ready-banner-text">Token A-047 is ready at Counter 1. Skip the line and collect now.</span>
+      </div>
+      <button class="btn btn-sm" id="dismiss-ready-btn" type="button">Got It</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="scanner" type="button">1. QR Scanner</button>
+    <button class="tab-btn" data-tab="menu" type="button">2. Deals, Menu & Token</button>
+    <button class="tab-btn" data-tab="kitchen" type="button">3. Kitchen & Counter Queue</button>
+    <button class="tab-btn" data-tab="heatmap" type="button">4. Crowd Heat Map & Survey</button>
+  </nav>
+
+  <main class="container">
+
+    <section class="tab-panel active" id="panel-scanner">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Scan Canteen QR Code to Enter Menu</div>
+              <div class="card-subtitle">Point camera at canteen entrance/table QR or use instant simulation</div>
+            </div>
+            <span class="pill pill-orange" id="qr-status-pill">Ready to Scan</span>
+          </div>
+
+          <div class="scanner-box">
+            <div style="font-size: 12px; color: #cbd5e1;">GNIOT MAIN CANTEEN • ZONE A QR</div>
+            <div class="scan-frame">
+              <video id="qr-video" playsinline muted></video>
+              <div class="scan-line" id="scan-laser"></div>
+              <div id="qr-placeholder-graphic">
+                <svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 21h1"></path>
+                </svg>
+                <div style="font-size: 11px; color: #fdba74; margin-top: 4px;">CANTEEN-QR-2026</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px;">
+              <button class="btn btn-primary" id="simulate-scan-btn" type="button">Simulate QR Scan → Open Menu</button>
+              <button class="btn btn-ghost-light" id="toggle-camera-btn" type="button">Start Camera</button>
+            </div>
+            <div id="camera-note" style="font-size: 11.5px; color: #94a3b8; margin-top: 10px;">
+              Tip: If camera permission is unavailable on desktop/sandbox, click <strong>Simulate QR Scan → Open Menu</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Student Quick Sign-In</div>
+              <div class="card-subtitle">Format: <code>Name-RollNo</code> & Password: <code>College ID</code></div>
+            </div>
+            <span class="pill pill-green" id="auth-status-pill">Signed In</span>
+          </div>
+
+          <form id="inline-login-form">
+            <div class="form-group">
+              <label for="inline-login-user">Student Name-RollNo (e.g., Mayank-30)</label>
+              <input class="input" id="inline-login-user" type="text" placeholder="Mayank-30" required />
+            </div>
+            <div class="form-group">
+              <label for="inline-login-pass">Password (College ID, e.g., 2600856)</label>
+              <input class="input" id="inline-login-pass" type="password" placeholder="2600856" required />
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-navy" type="submit" style="flex: 1;">Sign In</button>
+              <button class="btn btn-outline" id="demo-mayank-btn" type="button">Demo: Mayank-30</button>
+            </div>
+          </form>
+
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+            <div style="font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">How Scan & Wait Works</div>
+            <ol style="padding-left: 18px; font-size: 12.5px; color: var(--muted); display: grid; gap: 5px;">
+              <li>Scan the QR code to unlock today's menu and daily campus deals.</li>
+              <li>Add snacks, meals, or break pre-orders and pay via UPI / Campus Wallet.</li>
+              <li>Get a live token (e.g., <strong>A-048</strong>) with queue position & ETA.</li>
+              <li>Wait anywhere on campus — get alerted when your order is ready.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-menu">
+      <div class="deals-banner">
+        <div class="deals-top">
+          <div>
+            <span class="pill pill-orange">TODAY'S DAILY DEALS</span>
+            <h2 style="font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 4px;">
+              Break-Time Combos & Flash Offers
+            </h2>
+          </div>
+          <div class="countdown-chip" id="deals-countdown">Deal Ends In: 02:14:38</div>
+        </div>
+        <div class="deals-grid" id="deals-container"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Canteen Menu</div>
+              <div class="card-subtitle">Select items to generate your queue token</div>
+            </div>
+            <span class="pill pill-blue" id="active-crowd-badge">Crowd: Medium</span>
+          </div>
+
+          <div class="cat-filters" id="category-filters">
+            <button class="cat-btn active" data-cat="All" type="button">All Items</button>
+            <button class="cat-btn" data-cat="Snacks" type="button">Snacks</button>
+            <button class="cat-btn" data-cat="Meals" type="button">Meals</button>
+            <button class="cat-btn" data-cat="Beverages" type="button">Beverages</button>
+          </div>
+
+          <div class="menu-grid" id="menu-container"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Your Order & UPI Checkout</div>
+                <div class="card-subtitle" id="checkout-student-info">Ordering as Mayank-30 (2600856)</div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="clear-cart-btn" type="button">Clear</button>
+            </div>
+
+            <div class="cart-list" id="cart-container">
+              <div style="font-size: 13px; color: var(--muted); text-align: center; padding: 18px 0;">
+                Your cart is empty. Add items from Menu or Daily Deals.
+              </div>
+            </div>
+
+            <div class="option-box">
+              <label>
+                <input type="checkbox" id="preorder-checkbox" />
+                <span>Pre-Order for Next Class Break (Priority Queue)</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="counter-select">Preferred Pickup Counter</label>
+              <select class="input" id="counter-select">
+                <option value="Counter 1">Counter 1 — Main Billing & Snacks</option>
+                <option value="Counter 2">Counter 2 — Meals & Fast Pickup</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-select">Payment Method (UPI Preferred — 65% in Survey)</label>
+              <select class="input" id="payment-select">
+                <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+                <option value="Campus Wallet / ID Card">Campus Wallet / ID Card</option>
+                <option value="Debit / Credit Card">Debit / Credit Card</option>
+              </select>
+            </div>
+
+            <div class="total-line">
+              <span>Total Payable</span>
+              <span id="cart-total" style="font-size: 18px; color: var(--accent);">₹0</span>
+            </div>
+
+            <button class="btn btn-primary" id="place-order-btn" type="button" style="width: 100%; padding: 11px;">
+              Pay & Generate Live Token
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Active Digital Token</div>
+                <div class="card-subtitle">Live queue position & estimated wait</div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="sim-advance-btn" type="button">Simulate Prep Step</button>
+            </div>
+            <div id="active-token-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-kitchen">
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Queue Orders</div>
+          <div class="kpi-val" id="kpi-active-orders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Estimated Avg Wait</div>
+          <div class="kpi-val" id="kpi-avg-eta">0 min</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Canteen Crowd Level</div>
+          <div class="kpi-val" id="kpi-crowd-level">Low</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Completed Today</div>
+          <div class="kpi-val" id="kpi-completed-orders">46</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Kitchen & Counter Order Queue</div>
+            <div class="card-subtitle">Prioritized by class-break pre-orders and arrival time</div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" id="toggle-counter2-btn" type="button">Counter 2: Active</button>
+            <button class="btn btn-navy btn-sm" id="add-sample-rush-btn" type="button">+ Simulate Rush Order</button>
+          </div>
+        </div>
+
+        <div class="order-queue-list" id="kitchen-orders-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-heatmap">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Canteen Crowd Heat Map (9 AM – 5 PM)</div>
+              <div class="card-subtitle">Compare peak rush before vs. after Smart Canteen</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-navy btn-sm" id="hm-before-btn" type="button">Current (Before)</button>
+              <button class="btn btn-outline btn-sm" id="hm-after-btn" type="button">With Smart Canteen</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="heatmap-table">
+              <thead>
+                <tr>
+                  <th>Time Slot</th>
+                  <th>Counter 1</th>
+                  <th>Counter 2</th>
+                  <th>Pick-up Zone</th>
+                </tr>
+              </thead>
+              <tbody id="heatmap-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 12px; font-size: 12px; flex-wrap: wrap;">
+            <span class="pill pill-green">Low Crowd</span>
+            <span class="pill pill-amber">Medium Crowd</span>
+            <span class="pill pill-red">High Rush Bottleneck</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">GNIOT Field Survey Insights (n = 80)</div>
+              <div class="card-subtitle">Innovation & Design Thinking Lab (AID151)</div>
+            </div>
+            <span class="pill pill-blue">80 Respondents</span>
+          </div>
+
+          <div class="survey-bar-row">
+            <div class="survey-bar-label">
+              <span>Wait 10+ mins at peak break hours</span>
+              <span>50.0% (40/80)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 50%;"></div></div>
+          </div>
+
+          <div class="survey-bar-row">
+            <div class="survey-bar-label">
+              <span>Left canteen due to long queues (often/sometimes)</span>
+              <span>81.3% (65/80)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 81.3%;"></div></div>
+          </div>
+
+          <div class="survey-bar-row">
+            <div class="survey-bar-label">
+              <span>Would use QR / App to order & pay in advance</span>
+              <span>68.8% Yes (+22.5% Maybe)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 68.8%;"></div></div>
+          </div>
+
+          <div class="survey-bar-row">
+            <div class="survey-bar-label">
+              <span>Prefer UPI payment method</span>
+              <span>65.0% (52/80)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 65%;"></div></div>
+          </div>
+
+          <div class="survey-bar-row">
+            <div class="survey-bar-label">
+              <span>Would pre-order before class break</span>
+              <span>72.5% (58/80)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 72.5%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-size: 17px; font-weight: 800; color: var(--navy);">Student Account</h3>
+        <button class="btn btn-outline btn-sm" id="close-auth-modal" type="button">Close</button>
+      </div>
+
+      <div class="auth-switch">
+        <button class="active" id="switch-signin-btn" type="button">Sign In</button>
+        <button id="switch-signup-btn" type="button">Sign Up</button>
+      </div>
+
+      <form id="modal-signin-form">
+        <div class="form-group">
+          <label for="modal-signin-user">Student Name-RollNo</label>
+          <input class="input" id="modal-signin-user" type="text" placeholder="e.g., Mayank-30" required />
+        </div>
+        <div class="form-group">
+          <label for="modal-signin-pass">Password (College ID)</label>
+          <input class="input" id="modal-signin-pass" type="password" placeholder="e.g., 2600856" required />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Sign In to Smart Canteen</button>
+      </form>
+
+      <form id="modal-signup-form" style="display: none;">
+        <div class="form-group">
+          <label for="signup-name">First Name</label>
+          <input class="input" id="signup-name" type="text" placeholder="e.g., Aarav" required />
+        </div>
+        <div class="form-group">
+          <label for="signup-roll">Roll Number</label>
+          <input class="input" id="signup-roll" type="text" placeholder="e.g., 42" required />
+        </div>
+        <div class="form-group">
+          <label for="signup-clg-id">College ID (Used as Password)</label>
+          <input class="input" id="signup-clg-id" type="text" placeholder="e.g., 2609999" required />
+        </div>
+        <button class="btn btn-navy" type="submit" style="width: 100%;">Create Account & Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast-box"></div>
+
+  <script>
+    (function () {
+      const INITIAL_STUDENTS = {
+        "Mayank-30": { clgId: "2600856", label: "Mayank-30" },
+        "Mayank-31": { clgId: "2601704", label: "Mayank-31" },
+        "Abhinav-10": { clgId: "2602089", label: "Abhinav-10" },
+        "Ayush-20": { clgId: "2602071", label: "Ayush-20" },
+        "Saksham-47": { clgId: "2601615", label: "Saksham-47" },
+        "Saurav-50": { clgId: "2600796", label: "Saurav-50" }
+      };
+
+      const DAILY_DEALS = [
+        {
+          id: "deal-1",
+          tag: "Exam Fuel Combo",
+          name: "2 Samosa + Masala Chai",
+          desc: "Hot crispy samosas paired with ginger tea for quick break energy.",
+          price: 35,
+          oldPrice: 50,
+          prepMin: 3,
+          category: "Snacks"
+        },
+        {
+          id: "deal-2",
+          tag: "Lunch Rush Deal",
+          name: "Paneer Roll + Cold Coffee",
+          desc: "Filling paneer wrap with chilled campus cold coffee.",
+          price: 85,
+          oldPrice: 110,
+          prepMin: 5,
+          category: "Meals"
+        },
+        {
+          id: "deal-3",
+          tag: "10-Min Break Bite",
+          name: "Veg Grill Sandwich + Lemonade",
+          desc: "Toasted sandwich with fresh nimbu pani ready fast.",
+          price: 65,
+          oldPrice: 85,
+          prepMin: 4,
+          category: "Snacks"
+        }
+      ];
+
+      const MENU_ITEMS = [
+        { id: "m1", name: "Samosa (2 pcs)", category: "Snacks", price: 30, prepMin: 3 },
+        { id: "m2", name: "Veg Grilled Sandwich", category: "Snacks", price: 55, prepMin: 5 },
+        { id: "m3", name: "Aloo Tikki Burger", category: "Snacks", price: 50, prepMin: 5 },
+        { id: "m4", name: "Masala Maggi", category: "Snacks", price: 45, prepMin: 4 },
+        { id: "m5", name: "Veg Thali Special", category: "Meals", price: 95, prepMin: 7 },
+        { id: "m6", name: "Paneer Paratha + Curd", category: "Meals", price: 75, prepMin: 6 },
+        { id: "m7", name: "Masala Chai", category: "Beverages", price: 15, prepMin: 2 },
+        { id: "m8", name: "Cold Coffee", category: "Beverages", price: 45, prepMin: 3 }
+      ];
+
+      const HEATMAP_BEFORE = [
+        { slot: "09–10 AM", c1: "Low", c2: "Low", pu: "Low" },
+        { slot: "10–11 AM", c1: "Medium", c2: "Low", pu: "Low" },
+        { slot: "11–12 PM", c1: "Medium", c2: "Medium", pu: "Low" },
+        { slot: "12–01 PM", c1: "High", c2: "High", pu: "High" },
+        { slot: "01–02 PM", c1: "High", c2: "Medium", pu: "Medium" },
+        { slot: "02–03 PM", c1: "Medium", c2: "Low", pu: "Low" },
+        { slot: "03–04 PM", c1: "Low", c2: "Low", pu: "Low" },
+        { slot: "04–05 PM", c1: "Low", c2: "Low", pu: "Low" }
+      ];
+
+      const HEATMAP_AFTER = [
+        { slot: "09–10 AM", c1: "Low", c2: "Low", pu: "Low" },
+        { slot: "10–11 AM", c1: "Low", c2: "Medium", pu: "Low" },
+        { slot: "11–12 PM", c1: "Medium", c2: "Medium", pu: "Low" },
+        { slot: "12–01 PM", c1: "Medium", c2: "Medium", pu: "Medium" },
+        { slot: "01–02 PM", c1: "Medium", c2: "Low", pu: "Low" },
+        { slot: "02–03 PM", c1: "Low", c2: "Low", pu: "Low" },
+        { slot: "03–04 PM", c1: "Low", c2: "Low", pu: "Low" },
+        { slot: "04–05 PM", c1: "Low", c2: "Low", pu: "Low" }
+      ];
+
+      const STAGES = ["PLACED", "PAID", "PREPARING", "READY", "COLLECTED"];
+
+      const state = {
+        students: { ...INITIAL_STUDENTS },
+        currentUser: { nameRoll: "Mayank-30", clgId: "2600856" },
+        selectedCategory: "All",
+        cart: [],
+        tokenCounter: 48,
+        activeTokenId: "A-047",
+        counter2Active: true,
+        completedCount: 46,
+        heatmapMode: "before",
+        cameraStream: null,
+        cameraScanTimer: null,
+        dealsSecondsLeft: 2 * 3600 + 14 * 60 + 38,
+        orders: [
+          {
+            token: "A-045",
+            student: "Abhinav-10 (2602089)",
+            items: ["Samosa (2 pcs) x1", "Masala Chai x1"],
+            total: 45,
+            prepMin: 5,
+            counter: "Counter 1",
+            payment: "UPI",
+            priority: false,
+            stageIndex: 2
+          },
+          {
+            token: "A-046",
+            student: "Ayush-20 (2602071)",
+            items: ["Veg Thali Special x1"],
+            total: 95,
+            prepMin: 7,
+            counter: "Counter 2",
+            payment: "UPI",
+            priority: true,
+            stageIndex: 2
+          },
+          {
+            token: "A-047",
+            student: "Mayank-30 (2600856)",
+            items: ["Veg Grilled Sandwich x1", "Cold Coffee x1"],
+            total: 100,
+            prepMin: 8,
+            counter: "Counter 1",
+            payment: "UPI",
+            priority: false,
+            stageIndex: 2
+          }
+        ]
+      };
+
+      function showToast(msg) {
+        const box = document.getElementById("toast-box");
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+      }
+
+      function playAlertTone() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.18);
+        } catch (_) {}
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "panel-" + tabName);
+        });
+        if (tabName !== "scanner") {
+          stopCamera();
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      function setStudentSession(nameRoll, clgId) {
+        const cleanName = nameRoll.trim();
+        const cleanId = clgId.trim();
+        if (!cleanName || !cleanId) return;
+        state.currentUser = { nameRoll: cleanName, clgId: cleanId };
+        document.getElementById("header-user-name").textContent = cleanName;
+        document.getElementById("header-user-id").textContent = "(ID: " + cleanId + ")";
+        document.getElementById("checkout-student-info").textContent =
+          "Ordering as " + cleanName + " (" + cleanId + ")";
+        document.getElementById("auth-status-pill").textContent = "Signed In";
+        document.getElementById("auth-status-pill").className = "pill pill-green";
+        showToast("Signed in as " + cleanName);
+      }
+
+      document.getElementById("inline-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("inline-login-user").value.trim();
+        const p = document.getElementById("inline-login-pass").value.trim();
+        if (!u || !p) return;
+        if (state.students[u] && state.students[u].clgId !== p) {
+          showToast("Incorrect College ID password for " + u);
+          return;
+        }
+        state.students[u] = { clgId: p, label: u };
+        setStudentSession(u, p);
+      });
+
+      document.getElementById("demo-mayank-btn").addEventListener("click", () => {
+        document.getElementById("inline-login-user").value = "Mayank-30";
+        document.getElementById("inline-login-pass").value = "2600856";
+        setStudentSession("Mayank-30", "2600856");
+      });
+
+      const authModal = document.getElementById("auth-modal");
+      document.getElementById("open-auth-btn").addEventListener("click", () => {
+        document.getElementById("modal-signin-user").value = state.currentUser.nameRoll;
+        document.getElementById("modal-signin-pass").value = state.currentUser.clgId;
+        authModal.classList.add("open");
+      });
+      document.getElementById("close-auth-modal").addEventListener("click", () => {
+        authModal.classList.remove("open");
+      });
+
+      document.getElementById("switch-signin-btn").addEventListener("click", () => {
+        document.getElementById("switch-signin-btn").classList.add("active");
+        document.getElementById("switch-signup-btn").classList.remove("active");
+        document.getElementById("modal-signin-form").style.display = "block";
+        document.getElementById("modal-signup-form").style.display = "none";
+      });
+
+      document.getElementById("switch-signup-btn").addEventListener("click", () => {
+        document.getElementById("switch-signup-btn").classList.add("active");
+        document.getElementById("switch-signin-btn").classList.remove("active");
+        document.getElementById("modal-signup-form").style.display = "block";
+        document.getElementById("modal-signin-form").style.display = "none";
+      });
+
+      document.getElementById("modal-signin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("modal-signin-user").value.trim();
+        const p = document.getElementById("modal-signin-pass").value.trim();
+        if (state.students[u] && state.students[u].clgId !== p) {
+          showToast("Password mismatch for " + u);
+          return;
+        }
+        state.students[u] = { clgId: p, label: u };
+        setStudentSession(u, p);
+        authModal.classList.remove("open");
+      });
+
+      document.getElementById("modal-signup-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("signup-name").value.trim();
+        const roll = document.getElementById("signup-roll").value.trim();
+        const clgId = document.getElementById("signup-clg-id").value.trim();
+        if (!name || !roll || !clgId) return;
+        const nameRoll = name + "-" + roll;
+        state.students[nameRoll] = { clgId, label: nameRoll };
+        setStudentSession(nameRoll, clgId);
+        authModal.classList.remove("open");
+      });
+
+      function completeQrScan() {
+        playAlertTone();
+        stopCamera();
+        document.getElementById("qr-status-pill").textContent = "QR Verified";
+        document.getElementById("qr-status-pill").className = "pill pill-green";
+        showToast("QR Scanned! Opening Canteen Deals & Menu...");
+        switchTab("menu");
+      }
+
+      document.getElementById("simulate-scan-btn").addEventListener("click", completeQrScan);
+      document.getElementById("quick-scan-nav-btn").addEventListener("click", () => switchTab("scanner"));
+
+      function stopCamera() {
+        if (state.cameraScanTimer) {
+          clearTimeout(state.cameraScanTimer);
+          state.cameraScanTimer = null;
+        }
+        if (state.cameraStream) {
+          state.cameraStream.getTracks().forEach((t) => t.stop());
+          state.cameraStream = null;
+        }
+        const vid = document.getElementById("qr-video");
+        vid.style.display = "none";
+        document.getElementById("qr-placeholder-graphic").style.display = "block";
+        document.getElementById("toggle-camera-btn").textContent = "Start Camera";
+      }
+
+      document.getElementById("toggle-camera-btn").addEventListener("click", async () => {
+        if (state.cameraStream) {
+          stopCamera();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast("Camera API unavailable here. Use Simulate QR Scan.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          state.cameraStream = stream;
+          const vid = document.getElementById("qr-video");
+          vid.srcObject = stream;
+          vid.style.display = "block";
+          document.getElementById("qr-placeholder-graphic").style.display = "none";
+          document.getElementById("toggle-camera-btn").textContent = "Stop Camera";
+          await vid.play();
+          showToast("Camera active — scanning QR...");
+          state.cameraScanTimer = setTimeout(() => {
+            if (state.cameraStream) completeQrScan();
+          }, 2600);
+        } catch (_) {
+          showToast("Camera permission denied. Use Simulate QR Scan.");
+        }
+      });
+
+      setInterval(() => {
+        if (state.dealsSecondsLeft > 0) state.dealsSecondsLeft--;
+        const h = String(Math.floor(state.dealsSecondsLeft / 3600)).padStart(2, "0");
+        const m = String(Math.floor((state.dealsSecondsLeft % 3600) / 60)).padStart(2, "0");
+        const s = String(state.dealsSecondsLeft % 60).padStart(2, "0");
+        document.getElementById("deals-countdown").textContent = "Deal Ends In: " + h + ":" + m + ":" + s;
+      }, 1000);
+
+      function renderDeals() {
+        const container = document.getElementById("deals-container");
+        container.innerHTML = "";
+        DAILY_DEALS.forEach((deal) => {
+          const card = document.createElement("div");
+          card.className = "deal-card";
+          card.innerHTML = `
+            <div>
+              <div class="deal-tag">${deal.tag}</div>
+              <div class="deal-name">${deal.name}</div>
+              <div class="deal-desc">${deal.desc}</div>
+            </div>
+            <div class="deal-price-row">
+              <div>
+                <span class="price-now">₹${deal.price}</span>
+                <span class="price-old">₹${deal.oldPrice}</span>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button">Grab Deal</button>
+            </div>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            addToCart({ id: deal.id, name: deal.name + " (Deal)", price: deal.price, prepMin: deal.prepMin });
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderMenu() {
+        const container = document.getElementById("menu-container");
+        container.innerHTML = "";
+        const filtered =
+          state.selectedCategory === "All"
+            ? MENU_ITEMS
+            : MENU_ITEMS.filter((i) => i.category === state.selectedCategory);
+
+        filtered.forEach((item) => {
+          const el = document.createElement("div");
+          el.className = "menu-item";
+          el.innerHTML = `
+            <div class="menu-item-top">
+              <div>
+                <div class="menu-name">${item.name}</div>
+                <div class="menu-meta">${item.category} • ~${item.prepMin} min prep</div>
+              </div>
+              <span class="pill pill-green" style="font-size: 10.5px;">Available</span>
+            </div>
+            <div class="menu-bottom">
+              <span class="item-price">₹${item.price}</span>
+              <button class="btn btn-navy btn-sm" type="button">+ Add</button>
+            </div>
+          `;
+          el.querySelector("button").addEventListener("click", () => addToCart(item));
+          container.appendChild(el);
+        });
+      }
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.selectedCategory = btn.dataset.cat;
+          renderMenu();
+        });
+      });
+
+      function addToCart(item) {
+        const existing = state.cart.find((c) => c.id === item.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ ...item, qty: 1 });
+        }
+        renderCart();
+        showToast("Added " + item.name);
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cart-container");
+        if (state.cart.length === 0) {
+          container.innerHTML = `<div style="font-size: 13px; color: var(--muted); text-align: center; padding: 18px 0;">Your cart is empty. Add items from Menu or Daily Deals.</div>`;
+          document.getElementById("cart-total").textContent = "₹0";
+          return;
+        }
+
+        container.innerHTML = "";
+        let total = 0;
+        state.cart.forEach((row, idx) => {
+          total += row.price * row.qty;
+          const div = document.createElement("div");
+          div.className = "cart-row";
+          div.innerHTML = `
+            <div>
+              <div style="font-weight: 700;">${row.name}</div>
+              <div style="font-size: 11.5px; color: var(--muted);">₹${row.price} each</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" type="button">-</button>
+              <span style="font-weight: 700; min-width: 16px; text-align: center;">${row.qty}</span>
+              <button class="qty-btn" type="button">+</button>
+            </div>
+          `;
+          const [minusBtn, plusBtn] = div.querySelectorAll(".qty-btn");
+          minusBtn.addEventListener("click", () => {
+            if (row.qty > 1) row.qty -= 1;
+            else state.cart.splice(idx, 1);
+            renderCart();
+          });
+          plusBtn.addEventListener("click", () => {
+            row.qty += 1;
+            renderCart();
+          });
+          container.appendChild(div);
+        });
+
+        document.getElementById("cart-total").textContent = "₹" + total;
+      }
+
+      document.getElementById("clear-cart-btn").addEventListener("click", () => {
+        state.cart = [];
+        renderCart();
+      });
+
+      function getActiveCountersCount() {
+        return state.counter2Active ? 2 : 1;
+      }
+
+      function computeEtaMinutes(targetOrder) {
+        const activeOrders = state.orders.filter((o) => o.stageIndex < 3);
+        const idx = activeOrders.findIndex((o) => o.token === targetOrder.token);
+        const ahead = idx > 0 ? activeOrders.slice(0, idx) : [];
+        const sumPrep = ahead.reduce((acc, o) => acc + o.prepMin, 0) + targetOrder.prepMin;
+        const counters = getActiveCountersCount();
+        return Math.max(2, Math.ceil(sumPrep / counters));
+      }
+
+      function computeOrdersAhead(targetOrder) {
+        const activeOrders = state.orders.filter((o) => o.stageIndex < 3);
+        const idx = activeOrders.findIndex((o) => o.token === targetOrder.token);
+        return idx > 0 ? idx : 0;
+      }
+
+      document.getElementById("place-order-btn").addEventListener("click", () => {
+        if (state.cart.length === 0) {
+          showToast("Please add at least one item first.");
+          return;
+        }
+        const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const prepMin = state.cart.reduce((sum, item) => sum + item.prepMin * item.qty, 0);
+        const itemsSummary = state.cart.map((item) => item.name + " x" + item.qty);
+        const isPreorder = document.getElementById("preorder-checkbox").checked;
+        const counter = document.getElementById("counter-select").value;
+        const payment = document.getElementById("payment-select").value;
+
+        const tokenStr = "A-" + String(state.tokenCounter).padStart(3, "0");
+        state.tokenCounter += 1;
+
+        const newOrder = {
+          token: tokenStr,
+          student: state.currentUser.nameRoll + " (" + state.currentUser.clgId + ")",
+          items: itemsSummary,
+          total,
+          prepMin,
+          counter,
+          payment,
+          priority: isPreorder,
+          stageIndex: 1
+        };
+
+        if (isPreorder) {
+          const firstPrepIdx = state.orders.findIndex((o) => o.stageIndex === 2);
+          if (firstPrepIdx >= 0) state.orders.splice(firstPrepIdx, 0, newOrder);
+          else state.orders.push(newOrder);
+        } else {
+          state.orders.push(newOrder);
+        }
+
+        state.activeTokenId = tokenStr;
+        state.cart = [];
+        document.getElementById("preorder-checkbox").checked = false;
+        renderCart();
+        renderAll();
+        playAlertTone();
+        showToast("Paid via " + payment + "! Token " + tokenStr + " issued.");
+      });
+
+      function checkReadyNotification(order) {
+        if (order.stageIndex === 3 && order.token === state.activeTokenId) {
+          document.getElementById("ready-banner-text").textContent =
+            "Token " + order.token + " is READY at " + order.counter + "! Skip the line and collect now.";
+          document.getElementById("ready-alert-banner").classList.add("show");
+          playAlertTone();
+        }
+      }
+
+      document.getElementById("dismiss-ready-btn").addEventListener("click", () => {
+        document.getElementById("ready-alert-banner").classList.remove("show");
+      });
+
+      document.getElementById("sim-advance-btn").addEventListener("click", () => {
+        const order = state.orders.find((o) => o.token === state.activeTokenId);
+        if (!order) {
+          showToast("Place an order to track a token.");
+          return;
+        }
+        if (order.stageIndex < STAGES.length - 1) {
+          order.stageIndex += 1;
+          if (order.stageIndex === 4) {
+            state.completedCount += 1;
+          }
+          checkReadyNotification(order);
+          renderAll();
+          showToast("Token " + order.token + " -> " + STAGES[order.stageIndex]);
+        } else {
+          showToast("Order already collected.");
+        }
+      });
+
+      function renderActiveToken() {
+        const container = document.getElementById("active-token-container");
+        const order = state.orders.find((o) => o.token === state.activeTokenId) || state.orders[state.orders.length - 1];
+        if (!order) {
+          container.innerHTML = `<div style="font-size: 13px; color: var(--muted);">No active token yet.</div>`;
+          return;
+        }
+
+        const ahead = computeOrdersAhead(order);
+        const eta = order.stageIndex >= 3 ? 0 : computeEtaMinutes(order);
+        const stageName = STAGES[order.stageIndex];
+
+        const stepsHtml = STAGES.map((st, idx) => {
+          let cls = "step";
+          if (idx < order.stageIndex) cls += " done";
+          else if (idx === order.stageIndex) cls += " current";
+          return `<div class="${cls}">${st}</div>`;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="token-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 11.5px; color: #cbd5e1;">${order.student}</span>
+              <span class="pill pill-orange">${order.counter}</span>
+            </div>
+            <div class="token-number">${order.token}</div>
+            <div style="font-size: 12px; color: #e2e8f0;">${order.items.join(", ")}</div>
+            <div class="token-stats">
+              <div>
+                <div class="token-stat-val">${ahead}</div>
+                <div class="token-stat-lbl">Orders Ahead</div>
+              </div>
+              <div>
+                <div class="token-stat-val">${eta} min</div>
+                <div class="token-stat-lbl">Est. Wait</div>
+              </div>
+              <div>
+                <div class="token-stat-val">${stageName}</div>
+                <div class="token-stat-lbl">Status</div>
+              </div>
+            </div>
+            <div class="stepper">${stepsHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderKitchen() {
+        const list = document.getElementById("kitchen-orders-list");
+        const activeOrders = state.orders.filter((o) => o.stageIndex < 4);
+        const pendingCount = activeOrders.filter((o) => o.stageIndex < 3).length;
+
+        const avgEta =
+          pendingCount === 0
+            ? 0
+            : Math.max(
+                2,
+                Math.round(
+                  activeOrders
+                    .filter((o) => o.stageIndex < 3)
+                    .reduce((s, o) => s + computeEtaMinutes(o), 0) / pendingCount
+                )
+              );
+
+        let crowdLabel = "Low";
+        let crowdClass = "pill-green";
+        if (pendingCount >= 5) {
+          crowdLabel = "High";
+          crowdClass = "pill-red";
+        } else if (pendingCount >= 2) {
+          crowdLabel = "Medium";
+          crowdClass = "pill-amber";
+        }
+
+        document.getElementById("kpi-active-orders").textContent = String(pendingCount);
+        document.getElementById("kpi-avg-eta").textContent = avgEta + " min";
+        document.getElementById("kpi-crowd-level").textContent = crowdLabel;
+        document.getElementById("kpi-completed-orders").textContent = String(state.completedCount);
+
+        const badge = document.getElementById("active-crowd-badge");
+        badge.textContent = "Crowd: " + crowdLabel;
+        badge.className = "pill " + crowdClass;
+
+        if (activeOrders.length === 0) {
+          list.innerHTML = `<div style="font-size: 13px; color: var(--muted); padding: 12px;">All orders served!</div>`;
+          return;
+        }
+
+        list.innerHTML = "";
+        activeOrders.forEach((order) => {
+          const card = document.createElement("div");
+          card.className = "order-item-card";
+          const st = STAGES[order.stageIndex];
+          const nextLabel =
+            order.stageIndex === 1
+              ? "Start Preparing"
+              : order.stageIndex === 2
+              ? "Mark Ready"
+              : "Mark Collected";
+
+          card.innerHTML = `
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <strong style="font-size: 15px; color: var(--navy);">${order.token}</strong>
+                <span class="pill pill-blue">${st}</span>
+                ${order.priority ? '<span class="pill pill-orange">Break Pre-Order</span>' : ""}
+                <span style="font-size: 12px; color: var(--muted);">${order.counter} • ${order.student}</span>
+              </div>
+              <div style="font-size: 12.5px; color: var(--text); margin-top: 4px;">
+                ${order.items.join(", ")} — <strong>₹${order.total}</strong> (~${order.prepMin}m prep)
+              </div>
+            </div>
+            <button class="btn btn-navy btn-sm" type="button">${nextLabel}</button>
+          `;
+
+          card.querySelector("button").addEventListener("click", () => {
+            if (order.stageIndex < STAGES.length - 1) {
+              order.stageIndex += 1;
+              if (order.stageIndex === 4) state.completedCount += 1;
+              checkReadyNotification(order);
+              renderAll();
+            }
+          });
+          list.appendChild(card);
+        });
+      }
+
+      document.getElementById("toggle-counter2-btn").addEventListener("click", (e) => {
+        state.counter2Active = !state.counter2Active;
+        e.target.textContent = state.counter2Active ? "Counter 2: Active" : "Counter 2: Offline";
+        renderAll();
+        showToast(state.counter2Active ? "Counter 2 opened (2 active counters)" : "Counter 2 closed (1 active counter)");
+      });
+
+      document.getElementById("add-sample-rush-btn").addEventListener("click", () => {
+        const tokenStr = "A-" + String(state.tokenCounter).padStart(3, "0");
+        state.tokenCounter += 1;
+        state.orders.push({
+          token: tokenStr,
+          student: "Saksham-47 (2601615)",
+          items: ["Masala Maggi x1", "Masala Chai x1"],
+          total: 60,
+          prepMin: 5,
+          counter: state.counter2Active ? "Counter 2" : "Counter 1",
+          payment: "UPI",
+          priority: false,
+          stageIndex: 2
+        });
+        renderAll();
+        showToast("Simulated rush order " + tokenStr);
+      });
+
+      function heatBadgeClass(val) {
+        if (val === "High") return "heat-cell heat-high";
+        if (val === "Medium") return "heat-cell heat-med";
+        return "heat-cell heat-low";
+      }
+
+      function renderHeatmap() {
+        const tbody = document.getElementById("heatmap-tbody");
+        const rows = state.heatmapMode === "before" ? HEATMAP_BEFORE : HEATMAP_AFTER;
+        tbody.innerHTML = rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="font-weight: 700; text-align: center; color: var(--navy);">${r.slot}</td>
+            <td><div class="${heatBadgeClass(r.c1)}">${r.c1}</div></td>
+            <td><div class="${heatBadgeClass(r.c2)}">${r.c2}</div></td>
+            <td><div class="${heatBadgeClass(r.pu)}">${r.pu}</div></td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      document.getElementById("hm-before-btn").addEventListener("click", () => {
+        state.heatmapMode = "before";
+        document.getElementById("hm-before-btn").className = "btn btn-navy btn-sm";
+        document.getElementById("hm-after-btn").className = "btn btn-outline btn-sm";
+        renderHeatmap();
+      });
+
+      document.getElementById("hm-after-btn").addEventListener("click", () => {
+        state.heatmapMode = "after";
+        document.getElementById("hm-after-btn").className = "btn btn-navy btn-sm";
+        document.getElementById("hm-before-btn").className = "btn btn-outline btn-sm";
+        renderHeatmap();
+      });
+
+      function renderAll() {
+        renderActiveToken();
+        renderKitchen();
+      }
+
+      renderDeals();
+      renderMenu();
+      renderCart();
+      renderHeatmap();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(clean_html.strip() + "\n")
+
+print("Generated clean index.html")
